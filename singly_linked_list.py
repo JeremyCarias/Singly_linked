@@ -21,28 +21,32 @@ class SinglyLinkedList:
             self.head = new_node
         else:
             current = self.head
+            assert current is not None
             while current.next is not None:
                 current = current.next
             current.next = new_node
 
     def delete_first(self) -> None:
-        if not self. is_empty():
+        if not self.is_empty():
+            assert self.head is not None
             self.head = self.head.next
 
     def delete_last(self) -> None:
         if self.is_empty():
             return
+        assert self.head is not None
         if self.head.next is None:  
             self.head = None
             return
         current = self.head
-        while current.next.next is not None:
+        while current.next is not None and current.next.next is not None:
             current = current.next
         current.next = None
 
     def delete_value(self, value: int) -> None:
         if self.is_empty():
             return
+        assert self.head is not None
         if self.head.data == value:
             self.head = self.head.next
             return
@@ -71,19 +75,29 @@ class SinglyLinkedList:
         print("None")
 
     def display_reverse_nr(self) -> None:
-        stack: list[int]  = []
+        stack: list[int] = []
         current = self.head
         while current:
             stack.append(current.data)
             current = current.next
-        print("None", end=" <- ")
+        print("None", end="")
         while stack:
-             print(stack.pop(), end=" <- " if stack else "Head\n")
+            print(f" <- {stack.pop()}", end="")
+        print(" <- Head")
 
     def build_list_forward(self, values: list[int]) -> None:
         for value in values:
             self.insert_at_tail(value)
 
     def build_list_backward(self, values: list[int]) -> None:
-       for value in values:
-           self.insert_at_head(value)
+        for value in values:
+            self.insert_at_head(value)
+
+    def insert_at_front(self, data: int) -> None:
+        self.insert_at_head(data)
+
+    def insert_at_end(self, data: int) -> None:
+        self.insert_at_tail(data)
+
+    def delete_item(self, value: int) -> None:
+        self.delete_value(value)
