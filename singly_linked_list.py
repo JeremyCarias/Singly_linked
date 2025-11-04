@@ -90,4 +90,4 @@ class SinglyLinkedList:
        print("None", end="")
        while stack:
           print(f" <- {stack.pop()}", end="")
-          print(" <- Head")
+       print(" <- Head")
