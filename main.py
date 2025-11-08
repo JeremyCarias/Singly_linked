@@ -1,5 +1,5 @@
 from singly_linked_list import SinglyLinkedList
-
+from split_even_odds import SplitEvens0dds
 def test_singly_linked_list():
     print("__Build a forward list--")
     lst = SinglyLinkedList()
@@ -57,5 +57,26 @@ def test_singly_linked_list():
     lst4.remove_all(6)
     lst4.display()
 
+def test_split_even_odds():
+    print("\n--Split Even Odds Test--")
+    lst = SplitEvens0dds()
+    lst.build_forward_list([1, 2, 3, 34, 35, 6, 7, 8, 15, 14, 13, 12, 11, 10, 9])
+
+    print("Original list:")
+    lst.display()
+    even_list, odds_list = lst.split_even_odds()
+
+    print("\nEvens list:")
+    even_list.display()
+    print("Odds list:")
+    odds_list.display()
+
+    print("\nOriginal list after split:")
+    lst.display()
+    
+
+
 if __name__ == "__main__":
    test_singly_linked_list()
+
+   test_split_even_odds()
